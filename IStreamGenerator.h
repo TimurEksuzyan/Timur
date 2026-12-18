@@ -5,22 +5,25 @@
 namespace miit::algebra
 {
     /**
-     * @brief Генератор, считывающий целые числа из входного потока
+     * @brief Класс IStreamGenerator — наследник абстрактного класса Generator
      */
     class IStreamGenerator : public Generator
     {
     private:
+        /**
+         * @brief Ссылка на поток ввода
+         */
         std::istream& in;
 
     public:
         /**
-         * @brief Конструктор потокового генератора
-         * @param in Входной поток (по умолчанию std::cin)
+         * @brief Конструктор
+         * @param in Ссылка на входной поток (по умолчанию std::cin)
          */
         IStreamGenerator(std::istream& in = std::cin);
 
         /**
-         * @brief Считывает следующее целое число из потока
+         * @brief Считывание числа из потока
          * @return Считанное значение
          */
         int generate() override;
