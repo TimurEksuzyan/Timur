@@ -4,13 +4,13 @@
 namespace miit::algebra
 {
     /**
-     * @brief Класс для реализации первого задания
+     * @brief Класс Task1 — наследник абстрактного класса Exercise
      */
     class Task1 : public Exercise
     {
     public:
         /**
-         * @brief Конструктор класса Task1
+         * @brief Конструктор
          * @param r Количество строк
          * @param c Количество столбцов
          * @param gen Ссылка на генератор
@@ -18,7 +18,7 @@ namespace miit::algebra
         Task1(const size_t r, const size_t c,const Generator& gen);
 
         /**
-         * @brief Выполняет замену минимального по модулю элемента каждого столбца нулем
+         * @brief Выполнить задание 1 (заменить минимальный по модулю элемент каждого столбца нулем)
          */
         void solve() override;
     };
