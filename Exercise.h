@@ -15,11 +15,6 @@ namespace miit::algebra
          */
         Matrix<int> matrix;
 
-        /**
-         * @brief Ссылка на генератор значений
-         */
-        Generator& generator;
-
     public:
         /**
          * @brief Конструктор
@@ -28,9 +23,9 @@ namespace miit::algebra
          * @param gen Ссылка на генератор
          */
         Exercise(const size_t r, const size_t c,const Generator& gen)
-            : matrix(r, c), generator(gen)
+            : matrix(r, c)
         {
-            matrix.fill(generator);
+            matrix.fill(gen);
         }
 
         /**
