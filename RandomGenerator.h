@@ -5,25 +5,32 @@
 namespace miit::algebra
 {
     /**
-     * @brief Генератор псевдослучайных целых чисел в заданном диапазоне
+     * @brief Класс RandomGenerator — наследник абстрактного класса Generator
      */
     class RandomGenerator : public Generator
     {
     private:
+        /**
+         * @brief Распределение случайных чисел
+         */
         std::uniform_int_distribution<int> distribution;
+
+        /**
+         * @brief Механизм генерации псевдослучайных чисел
+         */
         std::mt19937 generator;
 
     public:
         /**
-         * @brief Конструктор генератора случайных чисел
-         * @param min Нижняя граница диапазона включительно
-         * @param max Верхняя граница диапазона включительно
+         * @brief Конструктор
+         * @param min Минимальное значение диапазона
+         * @param max Максимальное значение диапазона
          */
         RandomGenerator(const int min, const int max);
 
         /**
-         * @brief Генерирует случайное число из заданного диапазона
-         * @return Случайное целое число
+         * @brief Генерация случайного числа
+         * @return Случайное число в заданном диапазоне
          */
         int generate() override;
     };
