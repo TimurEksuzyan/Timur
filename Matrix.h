@@ -8,27 +8,37 @@
 
 namespace miit::algebra
 {
-
     /**
-     * @brief Шаблонный класс матрицы
+     * @brief Шаблонный класс двумерного массива
      * @tparam T Тип элементов матрицы
      */
     template <typename T>
     class Matrix
     {
     private:
+        /**
+         * @brief Двумерный вектор элементов матрицы
+         */
         std::vector<std::vector<T>> data;
+
+        /**
+         * @brief Количество строк
+         */
         size_t rows;
+
+        /**
+         * @brief Количество столбцов
+         */
         size_t cols;
 
     public:
         /**
-         * @brief Конструктор по умолчанию (создает пустую матрицу 0x0)
+         * @brief Конструктор по умолчанию
          */
         Matrix() : rows(0), cols(0) {}
 
         /**
-         * @brief Конструктор с параметрами
+         * @brief Конструктор матрицы размером r * c
          * @param r Количество строк
          * @param c Количество столбцов
          */
@@ -37,38 +47,38 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Деструктор по умолчанию
+         * @brief Деструктор
          */
         ~Matrix() = default;
 
         /**
          * @brief Конструктор копирования
-         * @param other Копируемая матрица
+         * @param other Ссылка на другую матрицу
          */
         Matrix(const Matrix&) = default;
 
         /**
          * @brief Конструктор перемещения
-         * @param other Перемещаемая матрица
+         * @param other Перемещаемый объект
          */
         Matrix(Matrix&&) noexcept = default;
 
         /**
          * @brief Оператор присваивания копированием
-         * @param other Копируемая матрица
-         * @return Ссылка на текущую матрицу
+         * @param other Ссылка на другую матрицу
+         * @return Ссылка на скопированную матрицу
          */
         Matrix& operator=(const Matrix&) = default;
 
         /**
          * @brief Оператор присваивания перемещением
-         * @param other Перемещаемая матрица
-         * @return Ссылка на текущую матрицу
+         * @param other Перемещаемый объект
+         * @return Ссылка на перемещенную матрицу
          */
         Matrix& operator=(Matrix&&) noexcept = default;
 
         /**
-         * @brief Оператор индексации строки (неконстантный)
+         * @brief Доступ к строке матрицы (чтение и запись)
          * @param r Индекс строки
          * @return Ссылка на вектор строки
          */
@@ -81,7 +91,7 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Оператор индексации строки (константный)
+         * @brief Доступ к строке матрицы (только чтение)
          * @param r Индекс строки
          * @return Константная ссылка на вектор строки
          */
@@ -94,20 +104,20 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Получить количество строк матрицы
+         * @brief Получить количество строк
          * @return Количество строк
          */
         size_t getRows() const { return rows; }
 
         /**
-         * @brief Получить количество столбцов матрицы
+         * @brief Получить количество столбцов
          * @return Количество столбцов
          */
         size_t getCols() const { return cols; }
 
         /**
-         * @brief Заполнение матрицы с использованием ссылки на генератор
-         * @param generator Ссылка на объект генератора
+         * @brief Заполнение матрицы с помощью генератора
+         * @param generator Ссылка на генератор значений
          */
         void fill(const Generator& generator)
         {
@@ -119,7 +129,7 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Метод вывода содержимого матрицы в строку
+         * @brief Преобразование матрицы в строку
          * @return Строковое представление матрицы
          */
         std::string toString() const
@@ -135,7 +145,7 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Удаляет столбец матрицы по указанному индексу
+         * @brief Удаление столбца матрицы по заданному индексу
          * @param colIndex Индекс удаляемого столбца
          */
         void removeColumn(const size_t colIndex)
@@ -154,9 +164,9 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Получение копии указанной строки матрицы
+         * @brief Получить копию указанной строки матрицы
          * @param index Индекс строки
-         * @return Вектор элементов запрошенной строки
+         * @return Вектор элементов строки
          */
         std::vector<T> getRow(const size_t index) const
         {
@@ -167,10 +177,10 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Переопределение оператора сдвига влево для вывода матрицы в поток
+         * @brief Перегрузка оператора вывода
          * @param os Поток вывода
          * @param matrix Матрица для вывода
-         * @return Ссылка на поток вывода
+         * @return Перегруженный поток вывода
          */
         friend std::ostream& operator<<(std::ostream& os, const Matrix<T>& matrix)
         {
@@ -179,10 +189,10 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Переопределение оператора сдвига вправо (ввод матрицы из потока)
+         * @brief Перегрузка оператора ввода
          * @param is Поток ввода
-         * @param matrix Матрица для заполнения
-         * @return Ссылка на поток ввода
+         * @param matrix Матрица для ввода
+         * @return Перегруженный поток ввода
          */
         friend std::istream& operator>>(std::istream& is, Matrix<T>& matrix)
         {
@@ -193,6 +203,5 @@ namespace miit::algebra
             }
             return is;
         }
-
     };
 }
