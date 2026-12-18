@@ -5,17 +5,24 @@
 namespace miit::algebra
 {
     /**
-     * @brief Базовый абстрактный класс для заданий
-     * Агрегирует класс Matrix и Generator для инициализации и обработки данных
+     * @brief Абстрактный класс Exercise
      */
     class Exercise
     {
     protected:
+        /**
+         * @brief Матрица для обработки
+         */
         Matrix<int> matrix;
+
+        /**
+         * @brief Ссылка на генератор значений
+         */
         Generator& generator;
+
     public:
         /**
-         * @brief Конструктор класса Exercise. Заполняет матрицу с помощью переданного генератора
+         * @brief Конструктор
          * @param r Количество строк
          * @param c Количество столбцов
          * @param gen Ссылка на генератор
@@ -27,17 +34,17 @@ namespace miit::algebra
         }
 
         /**
-         * @brief Виртуальный деструктор.
+         * @brief Виртуальный деструктор
          */
         virtual ~Exercise() = default;
 
         /**
-         * @brief Виртуальный метод выполнения задания
+         * @brief Виртуальный метод решения задания
          */
         virtual void solve() = 0;
 
         /**
-         * @brief Получить текущее состояние матрицы
+         * @brief Получить текущую матрицу
          * @return Копия объекта матрицы
          */
         Matrix<int> getMatrix() const { return matrix; }
