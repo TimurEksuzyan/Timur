@@ -14,8 +14,8 @@ namespace miit::algebra
         virtual ~Generator() = default;
 
         /**
-         * @brief Генерирует следующее целое число
-         * @return Сгенерированное значение
+         * @brief Виртуальный генератор значений массива
+         * @return Сгенерированное целочисленное значение
          */
         virtual int generate() = 0;
     };
