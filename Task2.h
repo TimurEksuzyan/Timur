@@ -4,21 +4,21 @@
 namespace miit::algebra
 {
     /**
-     * @brief Класс для реализации второй части задания 
+     * @brief Класс Task2 — наследник абстрактного класса Exercise
      */
     class Task2 : public Exercise
     {
     public:
         /**
-         * @brief Конструктор класса Task2
+         * @brief Конструктор
          * @param r Количество строк
          * @param c Количество столбцов
-         * @param gen ссылка на генератор
+         * @param gen Ссылка на генератор
          */
         Task2(const size_t r, const size_t c,const Generator& gen);
 
         /**
-         * @brief Выполняет удаление столбцов, в которых первый элемент больше последнего
+         * @brief Выполнить задание 2 (удалить столбцы, в которых первый элемент больше последнего)
          */
         void solve() override;
     };
